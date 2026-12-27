@@ -1,0 +1,196 @@
+{
+  "feature": "Checkout",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "A signed-in buyer can order the products in the cart."
+    },
+    {
+      "id": "R2",
+      "text": "First name, last name and postal code are required."
+    },
+    {
+      "id": "R3",
+      "text": "The item total is the sum of the product prices, shown with two decimals."
+    },
+    {
+      "id": "R4",
+      "text": "Tax is 8% of the item total, rounded to the cent."
+    },
+    {
+      "id": "R5",
+      "text": "Cancelling at the overview returns to the products and keeps the cart."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "requirement": "R2",
+      "text": "Which postal code formats are valid? The requirement says only that it is required, so no format case is written until this is answered."
+    }
+  ],
+  "cases": [
+    {
+      "ref": "CHK-01",
+      "title": "Complete an order with two products",
+      "requirements": ["R1"],
+      "technique": "Use case",
+      "priority": "High",
+      "precondition": "Signed in. Cart holds Backpack and Bike Light. The checkout form is open.",
+      "steps": [
+        {
+          "action": "Enter Ann, Lee, 10110 and choose Continue",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": "The overview lists Backpack and Bike Light"
+            }
+          ]
+        },
+        {
+          "action": "Choose Finish",
+          "expected": [
+            {
+              "id": "2.1",
+              "text": "\"Thank you for your order!\" is shown"
+            },
+            {
+              "id": "2.2",
+              "text": "The cart is empty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-02",
+      "title": "Leave out one required field at a time",
+      "requirements": ["R2"],
+      "technique": "Equivalence partitioning",
+      "priority": "High",
+      "precondition": "Signed in. Cart holds Backpack. The checkout form is open.",
+      "steps": [
+        {
+          "action": "Enter Ann and 10110, leave Last Name empty, choose Continue",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": "\"Error: Last Name is required\" is shown"
+            },
+            {
+              "id": "1.2",
+              "text": "The buyer stays on the form"
+            }
+          ]
+        },
+        {
+          "action": "Enter Lee as Last Name, clear First Name, choose Continue",
+          "expected": [
+            {
+              "id": "2.1",
+              "text": "\"Error: First Name is required\" is shown"
+            }
+          ]
+        },
+        {
+          "action": "Enter Ann as First Name, clear Postal Code, choose Continue",
+          "expected": [
+            {
+              "id": "3.1",
+              "text": "\"Error: Postal Code is required\" is shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-03",
+      "title": "Item total of Backpack and Bike Light",
+      "requirements": ["R3"],
+      "technique": "Equivalence partitioning",
+      "priority": "High",
+      "precondition": "Signed in. Cart holds Backpack ($29.99) and Bike Light ($9.99). The checkout form is open.",
+      "steps": [
+        {
+          "action": "Enter Ann, Lee, 10110 and choose Continue",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": "Item total is $39.98"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-04",
+      "title": "Item total of Bike Light and Fleece Jacket",
+      "requirements": ["R3"],
+      "technique": "Error guessing",
+      "priority": "High",
+      "knownBug": "BUG-01",
+      "precondition": "Signed in. Cart holds Bike Light ($9.99) and Fleece Jacket ($49.99). The checkout form is open.",
+      "steps": [
+        {
+          "action": "Enter Ann, Lee, 10110 and choose Continue",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": "The overview lists Bike Light and Fleece Jacket"
+            },
+            {
+              "id": "1.2",
+              "text": "Item total is $59.98"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-05",
+      "title": "Tax on the order",
+      "requirements": ["R4"],
+      "technique": "Boundary value (rounding)",
+      "priority": "Medium",
+      "precondition": "Signed in. Cart holds Backpack ($29.99) and Bike Light ($9.99). The checkout form is open.",
+      "steps": [
+        {
+          "action": "Enter Ann, Lee, 10110 and choose Continue",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": "Tax is $3.20"
+            },
+            {
+              "id": "1.2",
+              "text": "Total is $43.18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-06",
+      "title": "Cancel at the overview",
+      "requirements": ["R5"],
+      "technique": "State transition",
+      "priority": "Medium",
+      "precondition": "Signed in. Cart holds Backpack. The checkout overview is open.",
+      "steps": [
+        {
+          "action": "Choose Cancel",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": "The product list opens"
+            },
+            {
+              "id": "1.2",
+              "text": "The cart still holds one product"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
