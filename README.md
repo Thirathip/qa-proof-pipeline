@@ -5,12 +5,12 @@ test case to its own check and screenshot, sorts the results by how much attenti
 leaves the decision to a person.
 
 **[Proof page](https://thirathip.github.io/qa-proof-pipeline/proof.html)** ·
-**[Draft review](https://thirathip.github.io/qa-proof-pipeline/review.html)** ·
+**[Test case review](https://thirathip.github.io/qa-proof-pipeline/review.html)** ·
 **[How it works](https://thirathip.github.io/qa-proof-pipeline/)**
 
 ```mermaid
 flowchart LR
-  A[Test cases] --> B[Draft review]
+  A[Test cases] --> B[Test case review]
   B --> C[Playwright run]
   C --> D[Evidence per expected id]
   D --> E[Sorting rules]

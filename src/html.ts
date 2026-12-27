@@ -33,7 +33,7 @@ const appPage = (title: string, name: string, data: unknown) =>
   );
 
 export const reviewPage = (design: Design) =>
-  appPage(`${design.feature}: test case draft review`, 'review', design);
+  appPage(`${design.feature}: test case review`, 'review', design);
 
 export const proofPage = (design: Design, results: Result[], notes: AiNote[]) =>
   appPage(`${design.feature}: proof`, 'proof', { feature: design.feature, results, notes });
@@ -44,7 +44,7 @@ export const homePage = () =>
     'style',
     `<nav aria-label="Pages">
 <a href="index.html" aria-current="page">How it works</a>
-<a href="review.html">Draft review</a>
+<a href="review.html">Test case review</a>
 <a href="proof.html">Proof</a>
 <a href="https://thirathip.github.io/">Portfolio</a>
 </nav>
@@ -52,13 +52,13 @@ export const homePage = () =>
 <header>
 <h1>A green test is not proof by itself.</h1>
 <p>A test can pass while checking the wrong thing, and that gets easier to miss when AI helps write it. This small pipeline ties every expected result to its own check and screenshot, then asks a person to decide.</p>
-<p class="links"><a href="proof.html">Open the proof page</a><a href="review.html">Open the draft review</a><a href="https://github.com/Thirathip/qa-proof-pipeline">Code</a></p>
+<p class="links"><a href="proof.html">Open the proof page</a><a href="review.html">Open the test case review</a><a href="https://github.com/Thirathip/qa-proof-pipeline">Code</a></p>
 </header>
 <section class="plain">
 <h2>From requirement to decision</h2>
 <ol class="flow">
 <li><b>Write the cases</b> Each expected result gets an id. Anything the requirement leaves open becomes a question, not a guess.</li>
-<li><b>Agree on them</b> The team reviews the draft before automation starts.</li>
+<li><b>Agree on them</b> The team reviews the cases before automation starts.</li>
 <li><b>Run and record</b> Playwright saves a check for each expected id and a screenshot for each step.</li>
 <li><b>Sort the results</b> Rules decide how much attention a case needs. They never decide that it passed.</li>
 <li><b>Decide</b> A person passes or fails each case, and says why it failed.</li>

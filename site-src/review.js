@@ -116,7 +116,7 @@ function topbar() {
     h(
       'div',
       { class: 'head' },
-      h('h1', {}, `${feature} — Test Case Draft Review`),
+      h('h1', {}, `${feature} — Test Case Review`),
       h(
         'div',
         { class: 'tools' },
