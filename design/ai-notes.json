@@ -2,6 +2,9 @@
   {
     "ref": "CHK-05",
     "expected": "1.1",
-    "note": "The test only checks that a tax amount is shown, not that it is $3.20. Compare the screenshot with the expected amount."
+    "note": {
+      "th": "เทสเช็คแค่ว่ามียอดภาษีแสดง ไม่ได้เทียบว่าเป็น $3.20 ต้องดูจากรูป",
+      "en": "The test only checks that a tax amount is shown, not that it is $3.20. Compare it with the screenshot."
+    }
   }
 ]

@@ -23,7 +23,9 @@ writeFileSync('site/review.html', reviewPage(design));
 writeFileSync('site/proof.html', proofPage(design, results, notes));
 
 for (const { testCase, verdict } of results)
-  console.log(`${testCase.ref}  ${verdict.status.padEnd(7)} ${verdict.reasons.join(' ')}`);
+  console.log(
+    `${testCase.ref}  ${verdict.status.padEnd(7)} ${verdict.reasons.map(({ en }) => en).join(' ')}`,
+  );
 
 // A known bug is expected to fail. Anything else that fails, or a bug that no longer does, needs a look.
 const surprises = results.filter(

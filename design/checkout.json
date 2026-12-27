@@ -3,167 +3,155 @@
   "requirements": [
     {
       "id": "R1",
-      "text": "A signed-in buyer can order the products in the cart."
+      "text": {
+        "th": "ผู้ซื้อที่เข้าสู่ระบบแล้วสั่งซื้อสินค้าในตะกร้าได้",
+        "en": "A signed-in buyer can order the products in the cart."
+      }
     },
     {
       "id": "R2",
-      "text": "First name, last name and postal code are required."
+      "text": {
+        "th": "ต้องกรอกชื่อ นามสกุล และรหัสไปรษณีย์",
+        "en": "First name, last name and postal code are required."
+      }
     },
     {
       "id": "R3",
-      "text": "The item total is the sum of the product prices, shown with two decimals."
+      "text": {
+        "th": "ยอดสินค้าคือผลรวมราคา แสดงทศนิยม 2 ตำแหน่ง",
+        "en": "The item total is the sum of the prices, shown with two decimals."
+      }
     },
     {
       "id": "R4",
-      "text": "Tax is 8% of the item total, rounded to the cent."
+      "text": {
+        "th": "ภาษี 8% ของยอดสินค้า ปัดเป็นเซนต์",
+        "en": "Tax is 8% of the item total, rounded to the cent."
+      }
     },
     {
       "id": "R5",
-      "text": "Cancelling at the overview returns to the products and keeps the cart."
+      "text": {
+        "th": "กด Cancel ที่หน้าสรุปแล้วกลับหน้าสินค้า ตะกร้ายังอยู่",
+        "en": "Cancelling at the overview returns to the products and keeps the cart."
+      }
+    }
+  ],
+  "modules": [
+    {
+      "key": "order",
+      "label": {
+        "th": "A. สั่งซื้อและยกเลิก (R1, R5)",
+        "en": "A. Order and cancel (R1, R5)"
+      }
+    },
+    {
+      "key": "form",
+      "label": {
+        "th": "B. ข้อมูลผู้ซื้อ (R2)",
+        "en": "B. Buyer details (R2)"
+      }
+    },
+    {
+      "key": "money",
+      "label": {
+        "th": "C. ยอดเงินและภาษี (R3, R4)",
+        "en": "C. Totals and tax (R3, R4)"
+      }
     }
   ],
   "questions": [
     {
       "id": "Q1",
       "requirement": "R2",
-      "text": "Which postal code formats are valid? The requirement says only that it is required, so no format case is written until this is answered."
+      "text": {
+        "th": "รหัสไปรษณีย์รูปแบบไหนถึงถูกต้อง? requirement บอกแค่ว่าต้องกรอก จึงยังไม่เขียนเคสรูปแบบจนกว่าจะได้คำตอบ",
+        "en": "Which postal code formats are valid? The requirement only says it is required, so no format case is written until this is answered."
+      }
     }
   ],
+  "coverage": {
+    "types": [
+      {
+        "th": "กรอกถูกต้อง",
+        "en": "Valid value"
+      },
+      {
+        "th": "เว้นว่าง",
+        "en": "Left empty"
+      },
+      {
+        "th": "รูปแบบ",
+        "en": "Format"
+      }
+    ],
+    "fields": [
+      {
+        "name": "First Name",
+        "cells": [["CHK-01"], ["CHK-02"], null]
+      },
+      {
+        "name": "Last Name",
+        "cells": [["CHK-01"], ["CHK-02"], null]
+      },
+      {
+        "name": "Zip/Postal Code",
+        "cells": [["CHK-01"], ["CHK-02"], "Q1"]
+      }
+    ]
+  },
   "cases": [
     {
       "ref": "CHK-01",
-      "title": "Complete an order with two products",
+      "module": "order",
+      "title": {
+        "th": "ตรวจสอบการสั่งซื้อสินค้า 2 รายการจนสำเร็จ",
+        "en": "Complete an order with two products"
+      },
       "requirements": ["R1"],
-      "technique": "Use case",
+      "technique": "use-case",
       "priority": "High",
-      "precondition": "Signed in. Cart holds Backpack and Bike Light. The checkout form is open.",
+      "precondition": {
+        "th": "1. เข้าสู่ระบบแล้ว 2. ในตะกร้ามี Backpack, Bike Light 3. อยู่หน้ากรอกข้อมูล checkout",
+        "en": "1. Signed in 2. The cart holds Backpack, Bike Light 3. The checkout form is open"
+      },
       "steps": [
         {
-          "action": "Enter Ann, Lee, 10110 and choose Continue",
+          "action": {
+            "th": "กรอก Ann, Lee, 10110 แล้วกด Continue",
+            "en": "Enter Ann, Lee, 10110 and choose Continue"
+          },
+          "data": "Ann / Lee / 10110",
           "expected": [
             {
               "id": "1.1",
-              "text": "The overview lists Backpack and Bike Light"
+              "text": {
+                "th": "หน้าสรุปแสดง Backpack และ Bike Light",
+                "en": "The overview lists Backpack and Bike Light"
+              }
             }
           ]
         },
         {
-          "action": "Choose Finish",
+          "action": {
+            "th": "กด Finish",
+            "en": "Choose Finish"
+          },
+          "data": "-",
           "expected": [
             {
               "id": "2.1",
-              "text": "\"Thank you for your order!\" is shown"
+              "text": {
+                "th": "แสดงข้อความ \"Thank you for your order!\"",
+                "en": "\"Thank you for your order!\" is shown"
+              }
             },
             {
               "id": "2.2",
-              "text": "The cart is empty"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "ref": "CHK-02",
-      "title": "Leave out one required field at a time",
-      "requirements": ["R2"],
-      "technique": "Equivalence partitioning",
-      "priority": "High",
-      "precondition": "Signed in. Cart holds Backpack. The checkout form is open.",
-      "steps": [
-        {
-          "action": "Enter Ann and 10110, leave Last Name empty, choose Continue",
-          "expected": [
-            {
-              "id": "1.1",
-              "text": "\"Error: Last Name is required\" is shown"
-            },
-            {
-              "id": "1.2",
-              "text": "The buyer stays on the form"
-            }
-          ]
-        },
-        {
-          "action": "Enter Lee as Last Name, clear First Name, choose Continue",
-          "expected": [
-            {
-              "id": "2.1",
-              "text": "\"Error: First Name is required\" is shown"
-            }
-          ]
-        },
-        {
-          "action": "Enter Ann as First Name, clear Postal Code, choose Continue",
-          "expected": [
-            {
-              "id": "3.1",
-              "text": "\"Error: Postal Code is required\" is shown"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "ref": "CHK-03",
-      "title": "Item total of Backpack and Bike Light",
-      "requirements": ["R3"],
-      "technique": "Equivalence partitioning",
-      "priority": "High",
-      "precondition": "Signed in. Cart holds Backpack ($29.99) and Bike Light ($9.99). The checkout form is open.",
-      "steps": [
-        {
-          "action": "Enter Ann, Lee, 10110 and choose Continue",
-          "expected": [
-            {
-              "id": "1.1",
-              "text": "Item total is $39.98"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "ref": "CHK-04",
-      "title": "Item total of Bike Light and Fleece Jacket",
-      "requirements": ["R3"],
-      "technique": "Error guessing",
-      "priority": "High",
-      "knownBug": "BUG-01",
-      "precondition": "Signed in. Cart holds Bike Light ($9.99) and Fleece Jacket ($49.99). The checkout form is open.",
-      "steps": [
-        {
-          "action": "Enter Ann, Lee, 10110 and choose Continue",
-          "expected": [
-            {
-              "id": "1.1",
-              "text": "The overview lists Bike Light and Fleece Jacket"
-            },
-            {
-              "id": "1.2",
-              "text": "Item total is $59.98"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "ref": "CHK-05",
-      "title": "Tax on the order",
-      "requirements": ["R4"],
-      "technique": "Boundary value (rounding)",
-      "priority": "Medium",
-      "precondition": "Signed in. Cart holds Backpack ($29.99) and Bike Light ($9.99). The checkout form is open.",
-      "steps": [
-        {
-          "action": "Enter Ann, Lee, 10110 and choose Continue",
-          "expected": [
-            {
-              "id": "1.1",
-              "text": "Tax is $3.20"
-            },
-            {
-              "id": "1.2",
-              "text": "Total is $43.18"
+              "text": {
+                "th": "ตะกร้าว่าง",
+                "en": "The cart is empty"
+              }
             }
           ]
         }
@@ -171,22 +159,225 @@
     },
     {
       "ref": "CHK-06",
-      "title": "Cancel at the overview",
+      "module": "order",
+      "title": {
+        "th": "ตรวจสอบการกด Cancel ที่หน้าสรุปคำสั่งซื้อ",
+        "en": "Cancel at the overview"
+      },
       "requirements": ["R5"],
-      "technique": "State transition",
-      "priority": "Medium",
-      "precondition": "Signed in. Cart holds Backpack. The checkout overview is open.",
+      "technique": "state-transition",
+      "priority": "Normal",
+      "precondition": {
+        "th": "1. เข้าสู่ระบบแล้ว 2. ในตะกร้ามี Backpack 3. อยู่หน้าสรุปคำสั่งซื้อ",
+        "en": "1. Signed in 2. The cart holds Backpack 3. The checkout overview is open"
+      },
       "steps": [
         {
-          "action": "Choose Cancel",
+          "action": {
+            "th": "กด Cancel",
+            "en": "Choose Cancel"
+          },
+          "data": "-",
           "expected": [
             {
               "id": "1.1",
-              "text": "The product list opens"
+              "text": {
+                "th": "กลับไปหน้ารายการสินค้า",
+                "en": "The product list opens"
+              }
             },
             {
               "id": "1.2",
-              "text": "The cart still holds one product"
+              "text": {
+                "th": "ตะกร้ายังมีสินค้า 1 รายการ",
+                "en": "The cart still holds one product"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-02",
+      "module": "form",
+      "title": {
+        "th": "ตรวจสอบข้อความแจ้งเตือนเมื่อเว้นช่องบังคับทีละช่อง",
+        "en": "Leave out one required field at a time"
+      },
+      "requirements": ["R2"],
+      "technique": "equivalence-partitioning",
+      "priority": "High",
+      "precondition": {
+        "th": "1. เข้าสู่ระบบแล้ว 2. ในตะกร้ามี Backpack 3. อยู่หน้ากรอกข้อมูล checkout",
+        "en": "1. Signed in 2. The cart holds Backpack 3. The checkout form is open"
+      },
+      "steps": [
+        {
+          "action": {
+            "th": "กรอก First Name และ Postal Code เว้น Last Name แล้วกด Continue",
+            "en": "Enter First Name and Postal Code, leave Last Name empty, choose Continue"
+          },
+          "data": "Ann / - / 10110",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": {
+                "th": "แสดง \"Error: Last Name is required\"",
+                "en": "\"Error: Last Name is required\" is shown"
+              }
+            },
+            {
+              "id": "1.2",
+              "text": {
+                "th": "ยังอยู่หน้ากรอกข้อมูลเดิม",
+                "en": "The buyer stays on the form"
+              }
+            }
+          ]
+        },
+        {
+          "action": {
+            "th": "กรอก Last Name ลบ First Name แล้วกด Continue",
+            "en": "Enter Last Name, clear First Name, choose Continue"
+          },
+          "data": "- / Lee / 10110",
+          "expected": [
+            {
+              "id": "2.1",
+              "text": {
+                "th": "แสดง \"Error: First Name is required\"",
+                "en": "\"Error: First Name is required\" is shown"
+              }
+            }
+          ]
+        },
+        {
+          "action": {
+            "th": "กรอก First Name ลบ Postal Code แล้วกด Continue",
+            "en": "Enter First Name, clear Postal Code, choose Continue"
+          },
+          "data": "Ann / Lee / -",
+          "expected": [
+            {
+              "id": "3.1",
+              "text": {
+                "th": "แสดง \"Error: Postal Code is required\"",
+                "en": "\"Error: Postal Code is required\" is shown"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-03",
+      "module": "money",
+      "title": {
+        "th": "ตรวจสอบยอดสินค้าของ Backpack และ Bike Light",
+        "en": "Item total of Backpack and Bike Light"
+      },
+      "requirements": ["R3"],
+      "technique": "equivalence-partitioning",
+      "priority": "High",
+      "precondition": {
+        "th": "1. เข้าสู่ระบบแล้ว 2. ในตะกร้ามี Backpack ($29.99), Bike Light ($9.99) 3. อยู่หน้ากรอกข้อมูล checkout",
+        "en": "1. Signed in 2. The cart holds Backpack ($29.99), Bike Light ($9.99) 3. The checkout form is open"
+      },
+      "steps": [
+        {
+          "action": {
+            "th": "กรอก Ann, Lee, 10110 แล้วกด Continue",
+            "en": "Enter Ann, Lee, 10110 and choose Continue"
+          },
+          "data": "Ann / Lee / 10110",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": {
+                "th": "Item total แสดง $39.98",
+                "en": "Item total is $39.98"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-04",
+      "module": "money",
+      "title": {
+        "th": "ตรวจสอบยอดสินค้าของ Bike Light และ Fleece Jacket",
+        "en": "Item total of Bike Light and Fleece Jacket"
+      },
+      "requirements": ["R3"],
+      "technique": "error-guessing",
+      "priority": "High",
+      "knownBug": "BUG-01",
+      "precondition": {
+        "th": "1. เข้าสู่ระบบแล้ว 2. ในตะกร้ามี Bike Light ($9.99), Fleece Jacket ($49.99) 3. อยู่หน้ากรอกข้อมูล checkout",
+        "en": "1. Signed in 2. The cart holds Bike Light ($9.99), Fleece Jacket ($49.99) 3. The checkout form is open"
+      },
+      "steps": [
+        {
+          "action": {
+            "th": "กรอก Ann, Lee, 10110 แล้วกด Continue",
+            "en": "Enter Ann, Lee, 10110 and choose Continue"
+          },
+          "data": "Ann / Lee / 10110",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": {
+                "th": "หน้าสรุปแสดง Bike Light และ Fleece Jacket",
+                "en": "The overview lists Bike Light and Fleece Jacket"
+              }
+            },
+            {
+              "id": "1.2",
+              "text": {
+                "th": "Item total แสดง $59.98",
+                "en": "Item total is $59.98"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "CHK-05",
+      "module": "money",
+      "title": {
+        "th": "ตรวจสอบภาษีและยอดรวมของคำสั่งซื้อ",
+        "en": "Tax and total of the order"
+      },
+      "requirements": ["R4"],
+      "technique": "boundary-value",
+      "priority": "Normal",
+      "precondition": {
+        "th": "1. เข้าสู่ระบบแล้ว 2. ในตะกร้ามี Backpack ($29.99), Bike Light ($9.99) 3. อยู่หน้ากรอกข้อมูล checkout",
+        "en": "1. Signed in 2. The cart holds Backpack ($29.99), Bike Light ($9.99) 3. The checkout form is open"
+      },
+      "steps": [
+        {
+          "action": {
+            "th": "กรอก Ann, Lee, 10110 แล้วกด Continue",
+            "en": "Enter Ann, Lee, 10110 and choose Continue"
+          },
+          "data": "Ann / Lee / 10110",
+          "expected": [
+            {
+              "id": "1.1",
+              "text": {
+                "th": "Tax แสดง $3.20",
+                "en": "Tax is $3.20"
+              }
+            },
+            {
+              "id": "1.2",
+              "text": {
+                "th": "Total แสดง $43.18",
+                "en": "Total is $43.18"
+              }
             }
           ]
         }

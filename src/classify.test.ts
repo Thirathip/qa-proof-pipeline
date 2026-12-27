@@ -1,21 +1,25 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { classify, type Evidence } from './classify.ts';
-import { fingerprint, type TestCase } from './design.ts';
+import { fingerprint, type TestCase, type Text } from './design.ts';
+
+const text = (en: string): Text => ({ th: en, en });
 
 const testCase: TestCase = {
   ref: 'X-1',
-  title: 'Sample',
+  module: 'm',
+  title: text('Sample'),
   requirements: ['R1'],
   technique: 'Use case',
   priority: 'High',
-  precondition: 'Signed in',
+  precondition: text('Signed in'),
   steps: [
     {
-      action: 'Do it',
+      action: text('Do it'),
+      data: '-',
       expected: [
-        { id: '1.1', text: 'A' },
-        { id: '1.2', text: 'B' },
+        { id: '1.1', text: text('A') },
+        { id: '1.2', text: text('B') },
       ],
     },
   ],
@@ -51,6 +55,6 @@ test('an expected item without a check: review', () =>
   assert.equal(status(evidence({ checks: [{ id: '1.1', ok: true }] })), 'review'));
 test('passed only on retry: review', () => assert.equal(status(evidence({ retry: 1 })), 'review'));
 test('an AI note: review; a note on another case: ignored', () => {
-  assert.equal(status(evidence(), [{ ref: 'X-1', expected: '1.1', note: 'weak' }]), 'review');
-  assert.equal(status(evidence(), [{ ref: 'X-2', expected: '1.1', note: 'weak' }]), 'ready');
+  assert.equal(status(evidence(), [{ ref: 'X-1', expected: '1.1', note: text('weak') }]), 'review');
+  assert.equal(status(evidence(), [{ ref: 'X-2', expected: '1.1', note: text('weak') }]), 'ready');
 });

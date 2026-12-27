@@ -70,6 +70,7 @@ npx serve site
 - The shop publishes no requirements, so the ones here were written for this demo.
 - The AI note is a file written with Claude Code and committed. The pipeline does not call a model.
 - CHK-05 has a weak check on purpose, to show how it is caught.
+- The pages are in Thai with an English switch. CSV export, search and the matrix work; nothing connects to Jira or Zephyr.
 - Decisions stay in the visitor's browser. A team would need shared storage.
 
 Built with Claude Code as a pair programmer.

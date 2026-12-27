@@ -1,34 +1,44 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
+/** Every text a reader sees, in both languages of the pages. */
+export interface Text {
+  th: string;
+  en: string;
+}
 export interface Expected {
   id: string;
-  text: string;
+  text: Text;
 }
 export interface Step {
-  action: string;
+  action: Text;
+  data: string;
   expected: Expected[];
 }
 export interface TestCase {
   ref: string;
-  title: string;
+  module: string;
+  title: Text;
   requirements: string[];
   technique: string;
   priority: string;
   knownBug?: string;
-  precondition: string;
+  precondition: Text;
   steps: Step[];
 }
 export interface Design {
   feature: string;
-  requirements: { id: string; text: string }[];
-  questions: { id: string; requirement: string; text: string }[];
+  requirements: { id: string; text: Text }[];
+  modules: { key: string; label: Text }[];
+  questions: { id: string; requirement: string; text: Text }[];
+  /** A cell holds case refs, the id of an open question, or null when it does not apply. */
+  coverage: { types: Text[]; fields: { name: string; cells: (string[] | string | null)[] }[] };
   cases: TestCase[];
 }
 export interface AiNote {
   ref: string;
   expected: string;
-  note: string;
+  note: Text;
 }
 
 const read = (file: string): unknown =>
