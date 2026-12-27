@@ -1,0 +1,26 @@
+{
+  "name": "qa-proof-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Links every expected result of a test case to the check and screenshot that prove it",
+  "author": "Thirathip",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "evidence": "playwright test",
+    "build": "node src/build.ts",
+    "test": "node --test src/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3",
+    "typescript": "6.0"
+  }
+}
